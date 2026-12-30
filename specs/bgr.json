@@ -1,0 +1,10 @@
+{
+  "id": "bgr", "version": "1.0.0", "top": "ics55_bgr",
+  "ports": "vdd g vref t0 t1 t2 t3 t4",
+  "mos": ["tt", "ss", "ff", "fnsp", "snfp"], "passive": ["tt", "ss", "ff"],
+  "supply_V": [3.0, 3.3, 3.6], "temp_C": [-40, 27, 125],
+  "nominal_V": 1.2, "trim": {"voltage_V": 3.3, "temp_C": 27, "codes": 32},
+  "thermal_C": [-40, 125, 5], "load_pF": 1, "ramp_us": 10,
+  "limits": {"output_V": [1.176,1.224], "tc_ppm_C": [0,50], "iq_uA": [0.001,30],
+    "line_mV_V": [0,5], "psrr_1k_dB": [50,null], "settling_us": [0,100], "trim_step_mV": [0.000001,null]}
+}

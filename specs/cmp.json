@@ -1,0 +1,9 @@
+{
+  "id": "cmp", "version": "1.0.0", "top": "ics55_cmp",
+  "ports": "vdd g inp inn en hys out",
+  "mos": ["tt", "ss", "ff", "fnsp", "snfp"], "supply_V": [3.0, 3.6],
+  "temp_C": [-40, 27, 125], "cm_V": [0.6,1.0,1.4], "hys": [0,1],
+  "load_pF": 0.1, "ramp_mV_us": 0.1, "step_mV": 40,
+  "limits": {"midpoint_mV": [-10,10], "on_window_mV": [2,20], "off_window_mV": [-2,2],
+    "delay_ns": [0.001,1000], "iq_uA": [0.001,25], "disabled_nA": [0,100], "disabled_ratio": [0,0.1]}
+}

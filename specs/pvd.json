@@ -1,0 +1,11 @@
+{
+  "id": "pvd", "version": "1.0.0", "top": "ics55_pvd",
+  "ports": "vdd g ref vsense en out s0 s1 s2 s3 s4 s5 s6 s7",
+  "mos": ["tt", "ss", "ff", "fnsp", "snfp"], "supply_V": [3.0, 3.3, 3.6],
+  "temp_C": [-40,27,125], "load_pF": 0.1, "ramp_mV_us": 1,
+  "divider_ohm": [30000,10000], "reference_V": 1.2,
+  "up_V": [2.65,2.87,3.07,3.27,3.46,3.76,4.07,4.43],
+  "down_V": [2.50,2.70,2.89,3.08,3.27,3.55,3.84,4.18],
+  "limits": {"up_error_mV": [-60,60], "down_error_mV": [-60,60],
+    "hysteresis_mV": [0.000001,null], "disabled_ratio": [0,0.1], "iq_uA": [0.001,25]}
+}

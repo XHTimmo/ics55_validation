@@ -1,0 +1,4 @@
+/runs/
+/local.mk
+__pycache__/
+*.pyc
