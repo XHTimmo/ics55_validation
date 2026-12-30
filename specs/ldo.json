@@ -1,0 +1,10 @@
+{
+  "id": "ldo", "top": "ics55_ldo", "ports": "vdd g vin en low out pg", "version": "1.0.0",
+  "mos": ["tt", "ff", "ss", "fnsp", "snfp"], "supply_V": [3.0,3.3,3.6], "temp_C": [-40,27,125],
+  "reference_V": 1.2, "cap_uF": [0.47,0.68], "esr_ohm": [4.7,5.6],
+  "normal_mA": [0,0.1,1,5,10], "low_mA": [0,0.1],
+  "limits": {"dc_min_V":[1.164,1.236], "dc_max_V":[1.164,1.236], "iq_uA":[0.001,100],
+    "low_ratio":[0,0.95], "pg_ratio":[0.9,1.05], "psrr_1k_dB":[40,null],
+    "startup_us":[0,200], "load_min_V":[1.10,1.30], "load_max_V":[1.10,1.30],
+    "short_mA":[10.1,30], "disabled_uA":[0,2], "pg_disabled_ratio":[0,0.1]}
+}
