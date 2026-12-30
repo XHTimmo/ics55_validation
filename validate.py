@@ -129,7 +129,7 @@ def code_hashes():
 
 def execute(ip,args):
     s=spec(ip)
-    dut=args.workspace/('ics55_ecos_'+ip)
+    dut=args.workspace/('ics55_'+ip)
     source=dut/'views'/(s['top']+'.sp')
     if not source.is_file() or not args.model.is_file() or not shutil.which(args.ngspice):
         raise FileNotFoundError('check DUT checkout, MODEL and NGSPICE')

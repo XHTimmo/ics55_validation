@@ -7,7 +7,7 @@ from validate import ROOT, dump, spec
 def prior_bgr():
     # The previous run's raw directory was reused. Keep this a report-only
     # regression and identify it separately from waveform measurements.
-    with (ROOT.parent/'ics55_ecos_bgr/reports/history/rev1_mc.csv').open() as f:
+    with (ROOT.parent/'ics55_bgr/reports/history/rev1_mc.csv').open() as f:
         row,=[r for r in csv.DictReader(f) if r['seed']=='31']
     tc=(float(row['vmax'])-float(row['vmin']))*1e6/165/1.2
     result=score(spec('bgr'),{'tc_ppm_C':tc})
@@ -16,7 +16,7 @@ def prior_bgr():
 
 
 def prior_pvd():
-    folder=ROOT.parent/'ics55_ecos_pvd/build/chain_v0'
+    folder=ROOT.parent/'ics55_pvd/build/chain_v0'
     found=[]
     traces=list(folder.glob('*/data'))
     require(len(traces)==18,'expected 18 historical chains in '+str(folder))

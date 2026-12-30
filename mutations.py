@@ -21,7 +21,7 @@ def main():
                          output=ROOT/'runs/mutations')
     require(args.ngspice,'ngspice not found')
     for ip,(label,old,new,metric) in FAULTS.items():
-        dut=f'ics55_ecos_{ip}/views/ics55_{ip}.sp'
+        dut=f'ics55_{ip}/views/ics55_{ip}.sp'
         src=ROOT.parent/dut
         with tempfile.TemporaryDirectory() as tmp:
             args.workspace=Path(tmp)

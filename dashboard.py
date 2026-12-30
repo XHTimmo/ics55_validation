@@ -8,7 +8,7 @@ from audit import audit
 
 
 def collect(ip):
-    dut=ROOT.parent/('ics55_ecos_'+ip)
+    dut=ROOT.parent/('ics55_'+ip)
     s=spec(ip)
     found=sorted((ROOT/'runs'/ip).glob('*/run.json'),reverse=True)
     output=dict(ip=ip,revision=git(dut,'rev-parse','HEAD'),electrical='NOT_RUN',

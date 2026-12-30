@@ -8,15 +8,15 @@
 
 | 被测提交 | 新前仿 | 原始波形复算 | 本地物理证据 | 工程判定 |
 |---|---|---|---|---|
-| [BGR 94a9212](https://github.com/XHTimmo/ics55_ecos_bgr/tree/94a9212) | 45 组选码，135 条温扫，另测启动及 PSRR | 256 组失配、15 条后仿温扫 | 9 条 PNP 接地 ERC | **BLOCKED** |
-| [CMP bd91a52](https://github.com/XHTimmo/ics55_ecos_cmp/tree/bd91a52) | 180 条独立输入轨迹 | 128 组失配、10 组后仿 | ERC 零标记 | **PASS** |
-| [PVD 641237e](https://github.com/XHTimmo/ics55_ecos_pvd/tree/641237e) | 45 条轨迹，360 个档位测试 | 64 个失配种子、40 组后仿、144 组联合边沿 | 23 条参考梯供电路径 ERC | **BLOCKED** |
+| [BGR 94a9212](https://github.com/XHTimmo/ics55_bgr/tree/94a9212) | 45 组选码，135 条温扫，另测启动及 PSRR | 256 组失配、15 条后仿温扫 | 9 条 PNP 接地 ERC | **BLOCKED** |
+| [CMP bd91a52](https://github.com/XHTimmo/ics55_cmp/tree/bd91a52) | 180 条独立输入轨迹 | 128 组失配、10 组后仿 | ERC 零标记 | **PASS** |
+| [PVD 641237e](https://github.com/XHTimmo/ics55_pvd/tree/641237e) | 45 条轨迹，360 个档位测试 | 64 个失配种子、40 组后仿、144 组联合边沿 | 23 条参考梯供电路径 ERC | **BLOCKED** |
 
 三项均通过本轮独立电气检查和指定波形复算。`PASS` 仅表示本版测试范围内工程检查通过。尚无工艺签核、可靠性评级或硅片良率结论。查看 HTML 请下载到本地打开。`reports/` 是发布快照，运行命令只更新 `runs/`。
 
 ## 执行
 
-从 [A-IP](https://github.com/XHTimmo/A-IP) 递归克隆，进入 `ics55_ecos_validation/`。离线自检需要 Python 3.10+ 和 GNU Make。模拟还需要本地授权模型和 ngspice，按 `local.mk.example` 配置 `local.mk`，使用绝对路径。
+从 [A-IP](https://github.com/XHTimmo/A-IP) 递归克隆，进入 `ics55_validation/`。离线自检需要 Python 3.10+ 和 GNU Make。模拟还需要本地授权模型和 ngspice，按 `local.mk.example` 配置 `local.mk`，使用绝对路径。
 
 ```sh
 make test
@@ -37,7 +37,7 @@ make gate IP=cmp
 | `make replay RUN=runs/cmp/<运行目录>` | 校验文件集合与 SHA-256，重建预期激励，核对工艺角、修调码并从波形复算。无需 ngspice 或 PDK |
 | `make audit` | 复算已有本地失配、后仿及 PVD 联测波形，检查版图和物理报告。缺失材料或未关闭 ERC 均返回非零 |
 | `make mutation-test` | 分别在临时目录模拟正常及被改坏的三个网表，只有命中指定指标才算检出 |
-| `make history` | 检查历史 BGR 越界与 PVD 重复翻转。后者需旧开发波形 `ics55_ecos_pvd/build/chain_v0` |
+| `make history` | 检查历史 BGR 越界与 PVD 重复翻转。后者需旧开发波形 `ics55_pvd/build/chain_v0` |
 | `make dashboard` | 复算最近的标准前仿、读取当前本地物理及波形证据，生成 `runs/dashboard.html` 和 `.json` |
 | `make gate` | 和看板使用相同判据；任意一项未通过则返回非零。冒烟和故障注入运行不能替代标准前仿 |
 | `make qualify IP=cmp` | 自检、重新运行指定标准前仿、执行工程判定。不会重建被测仓库的历史证据 |

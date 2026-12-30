@@ -104,7 +104,7 @@ def pvd(dut,s):
 
 
 def audit(workspace,ip):
-    dut=workspace/('ics55_ecos_'+ip)
+    dut=workspace/('ics55_'+ip)
     result={}
     for key,fn in [('waveforms',lambda:dict(status='PASS',**{'cmp':cmp,'pvd':pvd,'bgr':bgr}[ip](dut,spec(ip)))),
                    ('physical',lambda:physical(dut,ip))]:
@@ -124,7 +124,7 @@ if __name__=='__main__':
         result=audit(args.workspace,ip)
         target=ROOT/'runs'/ip
         target.mkdir(parents=True,exist_ok=True)
-        dut=args.workspace/('ics55_ecos_'+ip)
+        dut=args.workspace/('ics55_'+ip)
         dump(target/'audit.json',dict(ip=ip,dut_revision=git(dut,'rev-parse','HEAD'),
                                       audit_sha256=digest(Path(__file__)),checks=result))
         print(ip,result,flush=True)
