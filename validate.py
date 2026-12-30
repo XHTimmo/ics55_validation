@@ -14,7 +14,7 @@ from benches import plan, render, preamble
 from measurements import calibrate, measure, require
 
 ROOT=Path(__file__).resolve().parent
-IPS=('bgr','cmp','pvd')
+IPS=('bgr','cmp','pvd','ota')
 
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -124,7 +124,7 @@ def replay(folder):
 
 
 def code_hashes():
-    return {name:digest(ROOT/name) for name in ('validate.py','measurements.py','benches.py')}
+    return {name:digest(ROOT/name) for name in ('validate.py','measurements.py','benches.py','ota.py')}
 
 
 def execute(ip,args):

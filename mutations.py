@@ -8,6 +8,8 @@ import tempfile
 from validate import ROOT, execute, require, dump, digest
 
 FAULTS={
+    'ota':('bias reference width halved','Xbias_ref bp bp vdd vdd pmod3p3_lp w=4u',
+           'Xbias_ref bp bp vdd vdd pmod3p3_lp w=2u','iq_uA'),
     'bgr':('PTAT resistor length +20%', 'l=36.035u','l=43.24u','tc_ppm_C'),
     'cmp':('feedback control stuck low','Xhyst fb hys g g','Xhyst fb g g g','on_window_mV'),
     'pvd':('PLS 0 rising tap shifted','Xmuxrise0 rise0 s0','Xmuxrise0 fall0 s0','up_error_mV'),

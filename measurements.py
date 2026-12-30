@@ -129,6 +129,9 @@ def bandgap(s,folder):
 
 def measure(s,c,folder):
     if s['id']=='bgr': return bandgap(s,folder)
+    if s['id']=='ota':
+        from ota import measure as ota_metrics
+        return ota_metrics(s,c,folder)
     is_cmp=s['id']=='cmp'
     rows=time_axis(read(folder/'wave.dat',6),960 if is_cmp else 8000,.5 if is_cmp else 2)
     return (comparator if is_cmp else pvd)(s,c,rows)

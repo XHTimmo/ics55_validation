@@ -103,10 +103,30 @@ def pvd(dut,s):
     return dict(mc_samples=64,post_sweeps=40,chain_pairs=144)
 
 
+def check_ota(dut,s):
+    from ota import loop_metrics
+    for mode,first,count in [('mc',1,128),('post',0,15)]:
+        reports=index(dut,mode,['index'],[(str(n),) for n in range(first,first+count)])
+        for (n,),row in reports.items():
+            folder=dut/'build'/mode/n
+            if mode=='post':
+                require((row['rc'],int(row['cl_pF']))==(RC[int(n)%5],(1,5,10)[int(n)//5]),'RC/CL coverage')
+            data=read(folder/'loop.dat',5)
+            require(len(data)==361 and all(math.isclose(r[0],10**(i/40),rel_tol=1e-7)
+                                          for i,r in enumerate(data)),'OTA AC grid')
+            require(all(complex(x,y)!=0 for _,_,_,x,y in data),'zero feedback response')
+            ac=loop_metrics([(f,-complex(a,b)/complex(x,y)) for f,a,b,x,y in data])
+            wave=time_axis(read(folder/'step.dat',4),32,.02)
+            vals=dict(**ac,offset_mV=1000*(wave[0][1]-wave[0][3]),iq_uA=-1e6*wave[0][2])
+            match(row,**vals,end_error_mV=abs(wave[-1][1]-.8)*1000)
+            require(not score(s,dict(**vals,tracking_mV=abs(wave[-1][1]-.8)*1000))['failures'],'OTA limit')
+    return dict(mc_samples=128,post_sweeps=15)
+
+
 def audit(workspace,ip):
     dut=workspace/('ics55_'+ip)
     result={}
-    for key,fn in [('waveforms',lambda:dict(status='PASS',**{'cmp':cmp,'pvd':pvd,'bgr':bgr}[ip](dut,spec(ip)))),
+    for key,fn in [('waveforms',lambda:dict(status='PASS',**{'cmp':cmp,'pvd':pvd,'bgr':bgr,'ota':check_ota}[ip](dut,spec(ip)))),
                    ('physical',lambda:physical(dut,ip))]:
         try: result[key]=fn()
         except (ValueError,OSError,ET.ParseError,KeyError) as e:

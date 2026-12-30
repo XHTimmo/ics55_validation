@@ -4,6 +4,9 @@ import re
 
 
 def plan(s, smoke):
+    if s['id']=='ota':
+        from ota import cases
+        return cases(s,smoke)
     if s['id']=='bgr':
         groups=[('tt','tt','tt')] if smoke else itertools.product(s['mos'],s['passive'],s['passive'])
         return [dict(mos=m,bjt=b,res=r) for m,b,r in groups]
@@ -42,6 +45,9 @@ def preamble(lib,netlist,case):
 def fixture(s,c,trim=None,mode='main'):
     """Return circuit and list of (analysis, filename, probes)."""
     if s['id']=='bgr': return bgr(s,trim,mode)
+    if s['id']=='ota':
+        from ota import fixture as ota_fixture
+        return ota_fixture(s,c)
     v=c['vdd']
     lines=[f'.temp {c["temp"]}', f'Vs rail 0 {v}',f'Cout q 0 {s["load_pF"]}p']
     if s['id']=='cmp':
