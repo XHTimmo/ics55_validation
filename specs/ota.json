@@ -1,0 +1,11 @@
+{
+  "id": "ota", "version": "1.0.0", "top": "ics55_ota",
+  "ports": "vdd g inp inn out",
+  "mos": ["tt", "ss", "ff", "fnsp", "snfp"],
+  "supply_V": [3.0, 3.3, 3.6], "temp_C": [-40, 27, 125],
+  "load_pF": [1, 5, 10], "bias_V": 1.2, "step_V": [0.8,1.6],
+  "limits": {"gain_dB": [60,null], "unity_MHz": [1,null], "pm_deg": [60,180],
+    "cmrr_1k_dB": [60,null], "psrr_1k_dB": [50,null], "iq_uA": [0.001,50],
+    "offset_mV": [-5,5], "rise_V_us": [0.3,null], "fall_V_us": [0.3,null],
+    "tracking_mV": [0,5], "settle_us": [0,8]}
+}
