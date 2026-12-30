@@ -1,4 +1,4 @@
-# ICS55 独立模拟 IP 验收 · 0.3.0
+# ICS55 独立模拟 IP 验收 · 0.3.1
 
 覆盖 BGR、CMP、PVD、两级 OTA 和 LDO。平台从各 IP 的 `views/ics55_<ip>.sp` 读取设计，自行生成 ngspice 激励、采集波形和计算指标。验收代码不导入被测仓库的仿真、测量或判定函数。电路实现仍在各自子仓库维护。
 
@@ -16,6 +16,12 @@
 
 五项均通过本轮独立电气检查和指定波形复算。`PASS` 仅表示本版测试范围内工程检查通过。尚无工艺签核、可靠性评级或硅片良率结论。查看 HTML 请下载到本地打开。`reports/` 是发布快照，运行命令只更新 `runs/`。
 
+## PMU 系统级审计
+
+[PMU 61c3e25](https://github.com/XHTimmo/ics55_pmu/tree/61c3e25) 是组合系统，另用 `make pmu-audit` 审查本地联测证据，不计入五个独立模拟宏的数量。`pmu.py` 不调用 PMU 的判定函数，重新读取 7 组反馈迭代波形、18 组预偏置、9 组掉电及 3 组旁路反例，核对端口事件、复位、功耗状态、过载锁定及回流电荷。使用本地原始证据前请在同级 PMU 目录按其 README 运行 `make verify`。它不是独立的第二套电路仿真。
+
+[本次结果](reports/pmu.json)：控制和所列保护检查通过，`make pmu-gate` 返回非零。常开域仍需独立时钟与监控电路、新增开关及快检测器没有版图签核、上游宏存在未关闭 ERC。该系统门槛没有自动豁免开关。
+
 ## 执行
 
 从 [A-IP](https://github.com/XHTimmo/A-IP) 递归克隆，进入 `ics55_validation/`。离线自检需要 Python 3.10+ 和 GNU Make。模拟还需要本地授权模型和 ngspice，按 `local.mk.example` 配置 `local.mk`，使用绝对路径。
@@ -32,7 +38,7 @@ make gate IP=cmp
 
 | 命令 | 执行范围 |
 |---|---|
-| `make test` | 24 个离线自检，含合成波形、缺失数据、重复交点、标签、修调、摘要和伪造报告 |
+| `make test` | 28 个离线自检，含合成波形、缺失数据、重复交点、标签、修调、摘要和伪造报告 |
 | `make smoke` | TT 典型点快速检查。CMP 两档迟滞，PVD 八档，BGR TT 固定选码后仍做三档温扫 |
 | `make validate IP=pvd` | 指定 IP 的标准前仿。`IP` 默认 `all`，可取 `bgr`、`cmp`、`pvd`、`ota`、`ldo` |
 | `make regression` | 平台自检和五项标准前仿 |

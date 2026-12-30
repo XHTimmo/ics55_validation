@@ -4,7 +4,7 @@ JOBS ?= 8
 NGSPICE ?= ngspice
 -include local.mk
 export MODEL NGSPICE
-.PHONY: test smoke validate regression replay audit dashboard gate mutation-test qualify history
+.PHONY: test smoke validate regression replay audit dashboard gate mutation-test qualify history pmu-audit pmu-gate
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -24,6 +24,10 @@ dashboard:
 	$(PYTHON) dashboard.py --ip $(IP)
 gate:
 	$(PYTHON) dashboard.py --gate --ip $(IP)
+pmu-audit:
+	$(PYTHON) pmu.py
+pmu-gate:
+	$(PYTHON) pmu.py --gate
 history:
 	$(PYTHON) history.py
 mutation-test:

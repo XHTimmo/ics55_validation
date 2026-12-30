@@ -1,0 +1,15 @@
+{
+  "active_min_V": 1.135909936526,
+  "blockers": [
+    "AON monitors and clock are boundary assumptions",
+    "new switches and guard lack physical signoff",
+    "upstream BGR/PVD/LDO ERC reviews open"
+  ],
+  "controls": "PASS",
+  "gate": "BLOCKED",
+  "negative_controls": 3,
+  "reverse_cases": 18,
+  "revision": "61c3e257efc724018806474776add55861f473c6",
+  "scenarios": 7,
+  "supply_loss_cases": 9
+}
