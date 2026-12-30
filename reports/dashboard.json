@@ -1,0 +1,224 @@
+[
+  {
+    "cases": 45,
+    "electrical": "PASS",
+    "evidence_sha256": "54781f3eaaa762a5e60856bfad5c29d02d574ac64d4a826ae5fe6a15157babeb",
+    "extrema": {
+      "iq_uA": {
+        "max": 27.466455264265498,
+        "max_case": 26,
+        "min": 16.0877356030454,
+        "min_case": 13,
+        "samples": 135
+      },
+      "line_mV_V": {
+        "max": 1.1503693902999625,
+        "max_case": 35,
+        "min": 0.789190083766804,
+        "min_case": 40,
+        "samples": 45
+      },
+      "output_V": {
+        "max": 1.20982269303001,
+        "max_case": 23,
+        "min": 1.1962005289322,
+        "min_case": 15,
+        "samples": 135
+      },
+      "psrr_1k_dB": {
+        "max": 67.42346354562396,
+        "max_case": 22,
+        "min": 64.21071518378359,
+        "min_case": 17,
+        "samples": 45
+      },
+      "settling_us": {
+        "max": 0,
+        "max_case": 44,
+        "min": 0,
+        "min_case": 0,
+        "samples": 45
+      },
+      "tc_ppm_C": {
+        "max": 47.432805314040365,
+        "max_case": 23,
+        "min": 25.554642120202715,
+        "min_case": 18,
+        "samples": 135
+      },
+      "trim_step_mV": {
+        "max": 0.5089292800999345,
+        "max_case": 23,
+        "min": 0.49418295337000373,
+        "min_case": 16,
+        "samples": 45
+      }
+    },
+    "failed": 0,
+    "gate": "BLOCKED",
+    "ip": "bgr",
+    "physical": {
+      "categories": [
+        "erc_nTap_to_ground"
+      ],
+      "erc": 9,
+      "gds": "b1f3b4b206ba1e2f8c5024cb809b7ed96bf2259f8f030d32b8694f77ad878361",
+      "status": "BLOCKED"
+    },
+    "records": 180,
+    "revision": "94a9212d97a96200a1f5bf492dbe0493a18fc98a",
+    "run": "20261230T073158Z-177a5318",
+    "spec": "1.0.0",
+    "spec_sha256": "d6e9d2d822f42892750285513eb8c2d9bbab876f31d46e03c39c9d94a7366868",
+    "validator": "fcfa2d15aed52c0df8135d12faad6fb0bbdfaa51",
+    "warnings": 268110,
+    "waveforms": {
+      "mc_samples": 256,
+      "post_sweeps": 15,
+      "status": "PASS"
+    }
+  },
+  {
+    "cases": 180,
+    "electrical": "PASS",
+    "evidence_sha256": "4da5a2d0c84b98969491f97cfea9fbf2da31d9a1f71ec26eb1b6674a6f6955d3",
+    "extrema": {
+      "delay_ns": {
+        "max": 710.1928563544061,
+        "max_case": 125,
+        "min": 222.89160625404747,
+        "min_case": 162,
+        "samples": 180
+      },
+      "disabled_nA": {
+        "max": 0.865157704224538,
+        "max_case": 103,
+        "min": 0.0705546296391314,
+        "min_case": 149,
+        "samples": 180
+      },
+      "disabled_ratio": {
+        "max": 3.7380773685908334e-08,
+        "max_case": 161,
+        "min": 8.232944390463267e-10,
+        "min_case": 72,
+        "samples": 180
+      },
+      "iq_uA": {
+        "max": 13.156239709472901,
+        "max_case": 102,
+        "min": 7.18229836614558,
+        "min_case": 41,
+        "samples": 180
+      },
+      "midpoint_mV": {
+        "max": 0.25487534958057445,
+        "max_case": 102,
+        "min": 0.0764236190580192,
+        "min_case": 41,
+        "samples": 180
+      },
+      "off_window_mV": {
+        "max": 1.001585322297771,
+        "max_case": 52,
+        "min": 0.6686846896623022,
+        "min_case": 90,
+        "samples": 90
+      },
+      "on_window_mV": {
+        "max": 12.461397100796745,
+        "max_case": 103,
+        "min": 7.308841998634574,
+        "min_case": 37,
+        "samples": 90
+      }
+    },
+    "failed": 0,
+    "gate": "PASS",
+    "ip": "cmp",
+    "physical": {
+      "categories": [],
+      "erc": 0,
+      "gds": "7820297340dd6ba20b6cf90df89d4a46b00f22efa53b90f4d0e9fcc513529dca",
+      "status": "PASS"
+    },
+    "records": 180,
+    "revision": "bd91a528991ff65c0dea239ea02b00eab2e86e97",
+    "run": "20261230T073158Z-49a5cc4f",
+    "spec": "1.0.0",
+    "spec_sha256": "632cf7af61bad50b7983fce9c2e07af3e9a5ff0bdcb96d8dd32efc79445898fb",
+    "validator": "fcfa2d15aed52c0df8135d12faad6fb0bbdfaa51",
+    "warnings": 10800,
+    "waveforms": {
+      "mc_samples": 128,
+      "post_sweeps": 10,
+      "status": "PASS"
+    }
+  },
+  {
+    "cases": 45,
+    "electrical": "PASS",
+    "evidence_sha256": "5122555923c4693db1a1d89add6397936edc46d13d9144e64dc5317c14baf2cc",
+    "extrema": {
+      "disabled_ratio": {
+        "max": 3.7227224969931e-08,
+        "max_case": 38,
+        "min": 3.8153281632778003e-10,
+        "min_case": 18,
+        "samples": 360
+      },
+      "down_error_mV": {
+        "max": -1.1555012629420602,
+        "max_case": 36,
+        "min": -9.261235056698958,
+        "min_case": 35,
+        "samples": 360
+      },
+      "hysteresis_mV": {
+        "max": 267.7107511391785,
+        "max_case": 35,
+        "min": 152.577731655279,
+        "min_case": 36,
+        "samples": 360
+      },
+      "iq_uA": {
+        "max": 13.152663238464001,
+        "max_case": 26,
+        "min": 7.1969905268878005,
+        "min_case": 9,
+        "samples": 360
+      },
+      "up_error_mV": {
+        "max": 9.277581958594627,
+        "max_case": 26,
+        "min": 0.7384686118316885,
+        "min_case": 36,
+        "samples": 360
+      }
+    },
+    "failed": 0,
+    "gate": "BLOCKED",
+    "ip": "pvd",
+    "physical": {
+      "categories": [
+        "'ERC PATHCHK GROUND && !POWER NOFLOAT'"
+      ],
+      "erc": 23,
+      "gds": "a78afe1492c5974c77979ff5cddfa109246d8ff6214e81ad0f80ae34b69b5ed3",
+      "status": "BLOCKED"
+    },
+    "records": 360,
+    "revision": "641237e5c2a9de90bff39be1b2a0f309c08896fe",
+    "run": "20261230T073158Z-848612bb",
+    "spec": "1.0.0",
+    "spec_sha256": "08a172dbf48c76dfe67cc18e067aa68f3a6cc24f707958ad549835f006175b83",
+    "validator": "fcfa2d15aed52c0df8135d12faad6fb0bbdfaa51",
+    "warnings": 4320,
+    "waveforms": {
+      "chain_pairs": 144,
+      "mc_samples": 64,
+      "post_sweeps": 40,
+      "status": "PASS"
+    }
+  }
+]

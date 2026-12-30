@@ -1,0 +1,4 @@
+# Local authorized models only. Use absolute paths without spaces.
+MODEL := /path/to/community/model/ngspice/ICsprout_55LLULP1225_V1p1_hsp.lib
+NGSPICE := /path/to/community/tools/bin/ngspice
+JOBS := 8

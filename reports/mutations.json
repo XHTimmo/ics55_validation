@@ -1,0 +1,36 @@
+[
+  {
+    "baseline": "4d461631e9ca868602979aff527f6879b4ffa29652a8bac9a0b7b6d87fa580fe",
+    "detected": true,
+    "fault": "PTAT resistor length +20%",
+    "ip": "bgr",
+    "mutant": "142f68bb393dc11b872906b5719630c0e87dc36bcd45d697fcb3c7d8490530f9",
+    "status": "FAIL",
+    "triggered": [
+      "output_V",
+      "tc_ppm_C"
+    ]
+  },
+  {
+    "baseline": "e44b4ee61a03bc156802cb4418c114b071c5b72098942b1d7f0ddea417415936",
+    "detected": true,
+    "fault": "feedback control stuck low",
+    "ip": "cmp",
+    "mutant": "a8d1191db33f578285d04b933d17f9af7e0c80f5001df6af2ad55cc3947d76ed",
+    "status": "FAIL",
+    "triggered": [
+      "on_window_mV"
+    ]
+  },
+  {
+    "baseline": "37426da09fb635920629582f0b18638657206b3fbe222c54938f4b0ecc29d4a6",
+    "detected": true,
+    "fault": "PLS 0 rising tap shifted",
+    "ip": "pvd",
+    "mutant": "21c5b2f1aeffeb0de077b9673a07216bc0bc90c101d9712f29b2cffd59ec6e57",
+    "status": "FAIL",
+    "triggered": [
+      "up_error_mV"
+    ]
+  }
+]

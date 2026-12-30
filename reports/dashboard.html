@@ -1,0 +1,263 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICS55 独立验收</title><style>
+body{max-width:1080px;margin:auto;padding:3vw;font:16px/1.6 system-ui;color:#19354a;background:#f3f6f7}
+small{letter-spacing:.14em;color:#12635a}h1{margin:8px 0}article{background:white;border-top:4px solid #22596b;padding:1.2em;margin:1.5em 0;overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d6e2e6;padding:.55em;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+.PASS{color:#006756}.FAIL,.ERROR{color:#ae2537}.BLOCKED,.NOT_RUN{color:#995000}code{font-size:.9em}details{margin-top:.8em}</style>
+<small>A-IP / ICS55</small><h1>模拟 IP 独立验收</h1><p>范围包括原理图前仿、历史波形复算与本地物理记录核对。未覆盖工艺签核。缺少证据或 ERC 未关闭时禁止放行。</p>
+<article><table><tr><th>IP</th><th>独立前仿</th><th>复算</th><th>物理记录</th><th>ERC</th><th>本轮判定</th></tr>
+<tr><td class="BGR">BGR</td><td class="PASS">PASS</td><td class="PASS">PASS</td><td class="BLOCKED">BLOCKED</td><td class="9">9</td><td class="BLOCKED">BLOCKED</td></tr>
+<tr><td class="CMP">CMP</td><td class="PASS">PASS</td><td class="PASS">PASS</td><td class="PASS">PASS</td><td class="0">0</td><td class="PASS">PASS</td></tr>
+<tr><td class="PVD">PVD</td><td class="PASS">PASS</td><td class="PASS">PASS</td><td class="BLOCKED">BLOCKED</td><td class="23">23</td><td class="BLOCKED">BLOCKED</td></tr>
+</table></article>
+<article><h2>BGR · <code>94a9212d</code></h2>
+规格 1.0.0 · 仿真条件 45 · 测量记录 180 · 日志告警行 268110
+<table><tr><th>指标</th><th>下限</th><th>最小</th><th>最大</th><th>上限</th><th>样本数</th></tr>
+<tr><td>output_V</td><td>1.176</td><td>1.1962</td><td>1.20982</td><td>1.224</td><td>135</td></tr>
+<tr><td>tc_ppm_C</td><td>0</td><td>25.5546</td><td>47.4328</td><td>50</td><td>135</td></tr>
+<tr><td>iq_uA</td><td>0.001</td><td>16.0877</td><td>27.4665</td><td>30</td><td>135</td></tr>
+<tr><td>line_mV_V</td><td>0</td><td>0.78919</td><td>1.15037</td><td>5</td><td>45</td></tr>
+<tr><td>psrr_1k_dB</td><td>50</td><td>64.2107</td><td>67.4235</td><td>—</td><td>45</td></tr>
+<tr><td>settling_us</td><td>0</td><td>0</td><td>0</td><td>100</td><td>45</td></tr>
+<tr><td>trim_step_mV</td><td>1e-06</td><td>0.494183</td><td>0.508929</td><td>—</td><td>45</td></tr>
+</table><details><summary>证据与状态</summary><pre>{
+  &quot;ip&quot;: &quot;bgr&quot;,
+  &quot;revision&quot;: &quot;94a9212d97a96200a1f5bf492dbe0493a18fc98a&quot;,
+  &quot;electrical&quot;: &quot;PASS&quot;,
+  &quot;spec&quot;: &quot;1.0.0&quot;,
+  &quot;spec_sha256&quot;: &quot;d6e9d2d822f42892750285513eb8c2d9bbab876f31d46e03c39c9d94a7366868&quot;,
+  &quot;cases&quot;: 45,
+  &quot;failed&quot;: 0,
+  &quot;records&quot;: 180,
+  &quot;extrema&quot;: {
+    &quot;output_V&quot;: {
+      &quot;min&quot;: 1.1962005289322,
+      &quot;max&quot;: 1.20982269303001,
+      &quot;min_case&quot;: 15,
+      &quot;max_case&quot;: 23,
+      &quot;samples&quot;: 135
+    },
+    &quot;tc_ppm_C&quot;: {
+      &quot;min&quot;: 25.554642120202715,
+      &quot;max&quot;: 47.432805314040365,
+      &quot;min_case&quot;: 18,
+      &quot;max_case&quot;: 23,
+      &quot;samples&quot;: 135
+    },
+    &quot;iq_uA&quot;: {
+      &quot;min&quot;: 16.0877356030454,
+      &quot;max&quot;: 27.466455264265498,
+      &quot;min_case&quot;: 13,
+      &quot;max_case&quot;: 26,
+      &quot;samples&quot;: 135
+    },
+    &quot;line_mV_V&quot;: {
+      &quot;min&quot;: 0.789190083766804,
+      &quot;max&quot;: 1.1503693902999625,
+      &quot;min_case&quot;: 40,
+      &quot;max_case&quot;: 35,
+      &quot;samples&quot;: 45
+    },
+    &quot;psrr_1k_dB&quot;: {
+      &quot;min&quot;: 64.21071518378359,
+      &quot;max&quot;: 67.42346354562396,
+      &quot;min_case&quot;: 17,
+      &quot;max_case&quot;: 22,
+      &quot;samples&quot;: 45
+    },
+    &quot;settling_us&quot;: {
+      &quot;min&quot;: 0,
+      &quot;max&quot;: 0,
+      &quot;min_case&quot;: 0,
+      &quot;max_case&quot;: 44,
+      &quot;samples&quot;: 45
+    },
+    &quot;trim_step_mV&quot;: {
+      &quot;min&quot;: 0.49418295337000373,
+      &quot;max&quot;: 0.5089292800999345,
+      &quot;min_case&quot;: 16,
+      &quot;max_case&quot;: 23,
+      &quot;samples&quot;: 45
+    }
+  },
+  &quot;warnings&quot;: 268110,
+  &quot;run&quot;: &quot;20261230T073158Z-177a5318&quot;,
+  &quot;validator&quot;: &quot;fcfa2d15aed52c0df8135d12faad6fb0bbdfaa51&quot;,
+  &quot;evidence_sha256&quot;: &quot;54781f3eaaa762a5e60856bfad5c29d02d574ac64d4a826ae5fe6a15157babeb&quot;,
+  &quot;waveforms&quot;: {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;mc_samples&quot;: 256,
+    &quot;post_sweeps&quot;: 15
+  },
+  &quot;physical&quot;: {
+    &quot;gds&quot;: &quot;b1f3b4b206ba1e2f8c5024cb809b7ed96bf2259f8f030d32b8694f77ad878361&quot;,
+    &quot;erc&quot;: 9,
+    &quot;categories&quot;: [
+      &quot;erc_nTap_to_ground&quot;
+    ],
+    &quot;status&quot;: &quot;BLOCKED&quot;
+  },
+  &quot;gate&quot;: &quot;BLOCKED&quot;
+}</pre></details></article>
+<article><h2>CMP · <code>bd91a528</code></h2>
+规格 1.0.0 · 仿真条件 180 · 测量记录 180 · 日志告警行 10800
+<table><tr><th>指标</th><th>下限</th><th>最小</th><th>最大</th><th>上限</th><th>样本数</th></tr>
+<tr><td>midpoint_mV</td><td>-10</td><td>0.0764236</td><td>0.254875</td><td>10</td><td>180</td></tr>
+<tr><td>on_window_mV</td><td>2</td><td>7.30884</td><td>12.4614</td><td>20</td><td>90</td></tr>
+<tr><td>off_window_mV</td><td>-2</td><td>0.668685</td><td>1.00159</td><td>2</td><td>90</td></tr>
+<tr><td>delay_ns</td><td>0.001</td><td>222.892</td><td>710.193</td><td>1000</td><td>180</td></tr>
+<tr><td>iq_uA</td><td>0.001</td><td>7.1823</td><td>13.1562</td><td>25</td><td>180</td></tr>
+<tr><td>disabled_nA</td><td>0</td><td>0.0705546</td><td>0.865158</td><td>100</td><td>180</td></tr>
+<tr><td>disabled_ratio</td><td>0</td><td>8.23294e-10</td><td>3.73808e-08</td><td>0.1</td><td>180</td></tr>
+</table><details><summary>证据与状态</summary><pre>{
+  &quot;ip&quot;: &quot;cmp&quot;,
+  &quot;revision&quot;: &quot;bd91a528991ff65c0dea239ea02b00eab2e86e97&quot;,
+  &quot;electrical&quot;: &quot;PASS&quot;,
+  &quot;spec&quot;: &quot;1.0.0&quot;,
+  &quot;spec_sha256&quot;: &quot;632cf7af61bad50b7983fce9c2e07af3e9a5ff0bdcb96d8dd32efc79445898fb&quot;,
+  &quot;cases&quot;: 180,
+  &quot;failed&quot;: 0,
+  &quot;records&quot;: 180,
+  &quot;extrema&quot;: {
+    &quot;midpoint_mV&quot;: {
+      &quot;min&quot;: 0.0764236190580192,
+      &quot;max&quot;: 0.25487534958057445,
+      &quot;min_case&quot;: 41,
+      &quot;max_case&quot;: 102,
+      &quot;samples&quot;: 180
+    },
+    &quot;on_window_mV&quot;: {
+      &quot;min&quot;: 7.308841998634574,
+      &quot;max&quot;: 12.461397100796745,
+      &quot;min_case&quot;: 37,
+      &quot;max_case&quot;: 103,
+      &quot;samples&quot;: 90
+    },
+    &quot;off_window_mV&quot;: {
+      &quot;min&quot;: 0.6686846896623022,
+      &quot;max&quot;: 1.001585322297771,
+      &quot;min_case&quot;: 90,
+      &quot;max_case&quot;: 52,
+      &quot;samples&quot;: 90
+    },
+    &quot;delay_ns&quot;: {
+      &quot;min&quot;: 222.89160625404747,
+      &quot;max&quot;: 710.1928563544061,
+      &quot;min_case&quot;: 162,
+      &quot;max_case&quot;: 125,
+      &quot;samples&quot;: 180
+    },
+    &quot;iq_uA&quot;: {
+      &quot;min&quot;: 7.18229836614558,
+      &quot;max&quot;: 13.156239709472901,
+      &quot;min_case&quot;: 41,
+      &quot;max_case&quot;: 102,
+      &quot;samples&quot;: 180
+    },
+    &quot;disabled_nA&quot;: {
+      &quot;min&quot;: 0.0705546296391314,
+      &quot;max&quot;: 0.865157704224538,
+      &quot;min_case&quot;: 149,
+      &quot;max_case&quot;: 103,
+      &quot;samples&quot;: 180
+    },
+    &quot;disabled_ratio&quot;: {
+      &quot;min&quot;: 8.232944390463267e-10,
+      &quot;max&quot;: 3.7380773685908334e-08,
+      &quot;min_case&quot;: 72,
+      &quot;max_case&quot;: 161,
+      &quot;samples&quot;: 180
+    }
+  },
+  &quot;warnings&quot;: 10800,
+  &quot;run&quot;: &quot;20261230T073158Z-49a5cc4f&quot;,
+  &quot;validator&quot;: &quot;fcfa2d15aed52c0df8135d12faad6fb0bbdfaa51&quot;,
+  &quot;evidence_sha256&quot;: &quot;4da5a2d0c84b98969491f97cfea9fbf2da31d9a1f71ec26eb1b6674a6f6955d3&quot;,
+  &quot;waveforms&quot;: {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;mc_samples&quot;: 128,
+    &quot;post_sweeps&quot;: 10
+  },
+  &quot;physical&quot;: {
+    &quot;gds&quot;: &quot;7820297340dd6ba20b6cf90df89d4a46b00f22efa53b90f4d0e9fcc513529dca&quot;,
+    &quot;erc&quot;: 0,
+    &quot;categories&quot;: [],
+    &quot;status&quot;: &quot;PASS&quot;
+  },
+  &quot;gate&quot;: &quot;PASS&quot;
+}</pre></details></article>
+<article><h2>PVD · <code>641237e5</code></h2>
+规格 1.0.0 · 仿真条件 45 · 测量记录 360 · 日志告警行 4320
+<table><tr><th>指标</th><th>下限</th><th>最小</th><th>最大</th><th>上限</th><th>样本数</th></tr>
+<tr><td>up_error_mV</td><td>-60</td><td>0.738469</td><td>9.27758</td><td>60</td><td>360</td></tr>
+<tr><td>down_error_mV</td><td>-60</td><td>-9.26124</td><td>-1.1555</td><td>60</td><td>360</td></tr>
+<tr><td>hysteresis_mV</td><td>1e-06</td><td>152.578</td><td>267.711</td><td>—</td><td>360</td></tr>
+<tr><td>disabled_ratio</td><td>0</td><td>3.81533e-10</td><td>3.72272e-08</td><td>0.1</td><td>360</td></tr>
+<tr><td>iq_uA</td><td>0.001</td><td>7.19699</td><td>13.1527</td><td>25</td><td>360</td></tr>
+</table><details><summary>证据与状态</summary><pre>{
+  &quot;ip&quot;: &quot;pvd&quot;,
+  &quot;revision&quot;: &quot;641237e5c2a9de90bff39be1b2a0f309c08896fe&quot;,
+  &quot;electrical&quot;: &quot;PASS&quot;,
+  &quot;spec&quot;: &quot;1.0.0&quot;,
+  &quot;spec_sha256&quot;: &quot;08a172dbf48c76dfe67cc18e067aa68f3a6cc24f707958ad549835f006175b83&quot;,
+  &quot;cases&quot;: 45,
+  &quot;failed&quot;: 0,
+  &quot;records&quot;: 360,
+  &quot;extrema&quot;: {
+    &quot;up_error_mV&quot;: {
+      &quot;min&quot;: 0.7384686118316885,
+      &quot;max&quot;: 9.277581958594627,
+      &quot;min_case&quot;: 36,
+      &quot;max_case&quot;: 26,
+      &quot;samples&quot;: 360
+    },
+    &quot;down_error_mV&quot;: {
+      &quot;min&quot;: -9.261235056698958,
+      &quot;max&quot;: -1.1555012629420602,
+      &quot;min_case&quot;: 35,
+      &quot;max_case&quot;: 36,
+      &quot;samples&quot;: 360
+    },
+    &quot;hysteresis_mV&quot;: {
+      &quot;min&quot;: 152.577731655279,
+      &quot;max&quot;: 267.7107511391785,
+      &quot;min_case&quot;: 36,
+      &quot;max_case&quot;: 35,
+      &quot;samples&quot;: 360
+    },
+    &quot;disabled_ratio&quot;: {
+      &quot;min&quot;: 3.8153281632778003e-10,
+      &quot;max&quot;: 3.7227224969931e-08,
+      &quot;min_case&quot;: 18,
+      &quot;max_case&quot;: 38,
+      &quot;samples&quot;: 360
+    },
+    &quot;iq_uA&quot;: {
+      &quot;min&quot;: 7.1969905268878005,
+      &quot;max&quot;: 13.152663238464001,
+      &quot;min_case&quot;: 9,
+      &quot;max_case&quot;: 26,
+      &quot;samples&quot;: 360
+    }
+  },
+  &quot;warnings&quot;: 4320,
+  &quot;run&quot;: &quot;20261230T073158Z-848612bb&quot;,
+  &quot;validator&quot;: &quot;fcfa2d15aed52c0df8135d12faad6fb0bbdfaa51&quot;,
+  &quot;evidence_sha256&quot;: &quot;5122555923c4693db1a1d89add6397936edc46d13d9144e64dc5317c14baf2cc&quot;,
+  &quot;waveforms&quot;: {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;mc_samples&quot;: 64,
+    &quot;post_sweeps&quot;: 40,
+    &quot;chain_pairs&quot;: 144
+  },
+  &quot;physical&quot;: {
+    &quot;gds&quot;: &quot;a78afe1492c5974c77979ff5cddfa109246d8ff6214e81ad0f80ae34b69b5ed3&quot;,
+    &quot;erc&quot;: 23,
+    &quot;categories&quot;: [
+      &quot;&#x27;ERC PATHCHK GROUND &amp;&amp; !POWER NOFLOAT&#x27;&quot;
+    ],
+    &quot;status&quot;: &quot;BLOCKED&quot;
+  },
+  &quot;gate&quot;: &quot;BLOCKED&quot;
+}</pre></details></article>
+</html>

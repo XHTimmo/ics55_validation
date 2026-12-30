@@ -1,0 +1,33 @@
+{
+  "bgr": {
+    "failures": [
+      "tc_ppm_C"
+    ],
+    "margin": {
+      "tc_ppm_C": -7.094883575757983
+    },
+    "metrics": {
+      "tc_ppm_C": 57.09488357575798
+    },
+    "seed": 31,
+    "source": "reported extrema, rounded",
+    "status": "FAIL"
+  },
+  "pvd": [
+    {
+      "case": "cbest_ss_ss_ss_3_-40_0.001",
+      "edges": "+-+-",
+      "pls": 5
+    },
+    {
+      "case": "cbest_ss_ss_ss_3_-40_0.001",
+      "edges": "+-+-",
+      "pls": 6
+    },
+    {
+      "case": "rcworst_ss_ss_ss_3_-40_0.001",
+      "edges": "+-+-",
+      "pls": 5
+    }
+  ]
+}
