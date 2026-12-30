@@ -2,7 +2,7 @@
   {
     "cases": 45,
     "electrical": "PASS",
-    "evidence_sha256": "54781f3eaaa762a5e60856bfad5c29d02d574ac64d4a826ae5fe6a15157babeb",
+    "evidence_sha256": "92369ce90052c676c7bc364349e6060f5a5832781a421b50f2f889e615ab1c9f",
     "extrema": {
       "iq_uA": {
         "max": 27.466455264265498,
@@ -66,11 +66,11 @@
       "status": "BLOCKED"
     },
     "records": 180,
-    "revision": "94a9212d97a96200a1f5bf492dbe0493a18fc98a",
-    "run": "20261230T073158Z-177a5318",
+    "revision": "7588f5e86bdb338b57dcea2d057c4b152565192c",
+    "run": "20261230T081150Z-18cee84d",
     "spec": "1.0.0",
     "spec_sha256": "d6e9d2d822f42892750285513eb8c2d9bbab876f31d46e03c39c9d94a7366868",
-    "validator": "fcfa2d15aed52c0df8135d12faad6fb0bbdfaa51",
+    "validator": "dd9b6f3c1ef6ee96d31a6a79ee54479b580a3f3b",
     "warnings": 268110,
     "waveforms": {
       "mc_samples": 256,
@@ -81,7 +81,7 @@
   {
     "cases": 180,
     "electrical": "PASS",
-    "evidence_sha256": "4da5a2d0c84b98969491f97cfea9fbf2da31d9a1f71ec26eb1b6674a6f6955d3",
+    "evidence_sha256": "c24a71dccfaba3cb17606fd993cb6e2348515ca4705db2f1c6a84a3936aa41f1",
     "extrema": {
       "delay_ns": {
         "max": 710.1928563544061,
@@ -143,11 +143,11 @@
       "status": "PASS"
     },
     "records": 180,
-    "revision": "bd91a528991ff65c0dea239ea02b00eab2e86e97",
-    "run": "20261230T073158Z-49a5cc4f",
+    "revision": "eabb12f9f974a11e939bfa98f2c7cd7eb5373bf9",
+    "run": "20261230T081150Z-5e91bf26",
     "spec": "1.0.0",
     "spec_sha256": "632cf7af61bad50b7983fce9c2e07af3e9a5ff0bdcb96d8dd32efc79445898fb",
-    "validator": "fcfa2d15aed52c0df8135d12faad6fb0bbdfaa51",
+    "validator": "dd9b6f3c1ef6ee96d31a6a79ee54479b580a3f3b",
     "warnings": 10800,
     "waveforms": {
       "mc_samples": 128,
@@ -158,7 +158,7 @@
   {
     "cases": 45,
     "electrical": "PASS",
-    "evidence_sha256": "5122555923c4693db1a1d89add6397936edc46d13d9144e64dc5317c14baf2cc",
+    "evidence_sha256": "ce915f54da66c2ebdbafe9a9a769baf7cbbcdb1d5f3de794415f9f364aef783b",
     "extrema": {
       "disabled_ratio": {
         "max": 3.7227224969931e-08,
@@ -208,16 +208,121 @@
       "status": "BLOCKED"
     },
     "records": 360,
-    "revision": "641237e5c2a9de90bff39be1b2a0f309c08896fe",
-    "run": "20261230T073158Z-848612bb",
+    "revision": "f8e39e56007f6a3bc4248b020f0244977e9ea6d4",
+    "run": "20261230T081150Z-85cc19bb",
     "spec": "1.0.0",
     "spec_sha256": "08a172dbf48c76dfe67cc18e067aa68f3a6cc24f707958ad549835f006175b83",
-    "validator": "fcfa2d15aed52c0df8135d12faad6fb0bbdfaa51",
+    "validator": "dd9b6f3c1ef6ee96d31a6a79ee54479b580a3f3b",
     "warnings": 4320,
     "waveforms": {
       "chain_pairs": 144,
       "mc_samples": 64,
       "post_sweeps": 40,
+      "status": "PASS"
+    }
+  },
+  {
+    "cases": 135,
+    "electrical": "PASS",
+    "evidence_sha256": "f194dea30ea13a1e8c9d95ee5def507e88c34ddb598752f84f3b585e1846af72",
+    "extrema": {
+      "cmrr_1k_dB": {
+        "max": 118.38320093943494,
+        "max_case": 81,
+        "min": 100.86667522271594,
+        "min_case": 132,
+        "samples": 135
+      },
+      "fall_V_us": {
+        "max": 3.319509331640445,
+        "max_case": 74,
+        "min": 1.3665346330073105,
+        "min_case": 33,
+        "samples": 135
+      },
+      "gain_dB": {
+        "max": 101.24698149771606,
+        "max_case": 126,
+        "min": 98.85997812347611,
+        "min_case": 80,
+        "samples": 135
+      },
+      "iq_uA": {
+        "max": 44.4524547526876,
+        "max_case": 79,
+        "min": 24.542834062756,
+        "min_case": 29,
+        "samples": 135
+      },
+      "offset_mV": {
+        "max": 0.3456141152100578,
+        "max_case": 80,
+        "min": 0.168998734900061,
+        "min_case": 27,
+        "samples": 135
+      },
+      "pm_deg": {
+        "max": 127.21868324232256,
+        "max_case": 45,
+        "min": 68.83158135374948,
+        "min_case": 62,
+        "samples": 135
+      },
+      "psrr_1k_dB": {
+        "max": 91.22894276321502,
+        "max_case": 128,
+        "min": 83.55087257359807,
+        "min_case": 89,
+        "samples": 135
+      },
+      "rise_V_us": {
+        "max": 3.2306532573116518,
+        "max_case": 73,
+        "min": 1.1081236800407708,
+        "min_case": 29,
+        "samples": 135
+      },
+      "settle_us": {
+        "max": 1.2075594690254994,
+        "max_case": 35,
+        "min": 0.4300457132922004,
+        "min_case": 73,
+        "samples": 135
+      },
+      "tracking_mV": {
+        "max": 0.35527078569197457,
+        "max_case": 80,
+        "min": 0.17422540195199954,
+        "min_case": 27,
+        "samples": 135
+      },
+      "unity_MHz": {
+        "max": 4.717059827321795,
+        "max_case": 72,
+        "min": 1.170867610857205,
+        "min_case": 35,
+        "samples": 135
+      }
+    },
+    "failed": 0,
+    "gate": "PASS",
+    "ip": "ota",
+    "physical": {
+      "categories": [],
+      "erc": 0,
+      "gds": "eac01456b60fe6b0deb6cd2ce03226159556bce6b2166c5ce2581f5d8b7fc406",
+      "status": "PASS"
+    },
+    "records": 135,
+    "revision": "41ee853916278fa329b5a847b185c8004c60c9c7",
+    "run": "20261230T081352Z-3e61f9f4",
+    "spec": "1.0.0",
+    "spec_sha256": "988a73c0b56750702b30c96f22db939bba21426e2d610c7194ddcd423359fb95",
+    "validator": "dd9b6f3c1ef6ee96d31a6a79ee54479b580a3f3b",
+    "warnings": 44280,
+    "waveforms": {
+      "mc_samples": 128,
+      "post_sweeps": 15,
       "status": "PASS"
     }
   }

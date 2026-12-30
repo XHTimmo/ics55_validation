@@ -1,5 +1,28 @@
 [
   {
+    "baseline": "0db2f6ef9b7638fb7fa06495a26c2fcc531acfbaf92a90f483620fd8520c882f",
+    "detected": true,
+    "fault": "bias reference width halved",
+    "ip": "ota",
+    "mutant": "d5eef469482d0ead6ed25ecdbd685809974866c6257bb694e8a2ec0a3b902c5e",
+    "status": "FAIL",
+    "triggered": [
+      "iq_uA",
+      "multiple_unity_crossings"
+    ]
+  },
+  {
+    "baseline": "0db2f6ef9b7638fb7fa06495a26c2fcc531acfbaf92a90f483620fd8520c882f",
+    "detected": true,
+    "fault": "compensation resistor shortened",
+    "ip": "ota",
+    "mutant": "308f5a59b3263e66a1a35eede8e53e9ad476f87747b0bd2368bc1e1d5974ea1a",
+    "status": "FAIL",
+    "triggered": [
+      "pm_deg"
+    ]
+  },
+  {
     "baseline": "4d461631e9ca868602979aff527f6879b4ffa29652a8bac9a0b7b6d87fa580fe",
     "detected": true,
     "fault": "PTAT resistor length +20%",
