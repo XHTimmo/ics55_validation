@@ -1,5 +1,16 @@
 [
   {
+    "baseline": "46671b1e06e3c1480111090f6c6089b19d5702d2fc382df338fc5ea7682109d0",
+    "detected": true,
+    "fault": "current limit sense resistance reduced",
+    "ip": "ldo",
+    "mutant": "c0d87f293cc20cfb3e49b78416bab1b9730ac9f2fa31e54c5f7db6c9344058d6",
+    "status": "FAIL",
+    "triggered": [
+      "short_mA"
+    ]
+  },
+  {
     "baseline": "0db2f6ef9b7638fb7fa06495a26c2fcc531acfbaf92a90f483620fd8520c882f",
     "detected": true,
     "fault": "bias reference width halved",

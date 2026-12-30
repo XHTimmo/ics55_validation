@@ -2,7 +2,7 @@
   {
     "cases": 45,
     "electrical": "PASS",
-    "evidence_sha256": "92369ce90052c676c7bc364349e6060f5a5832781a421b50f2f889e615ab1c9f",
+    "evidence_sha256": "30dede583e80749cfdc4e1c319ce53f9e1b1f62356c5fa58a775e65864d992cc",
     "extrema": {
       "iq_uA": {
         "max": 27.466455264265498,
@@ -67,10 +67,10 @@
     },
     "records": 180,
     "revision": "7588f5e86bdb338b57dcea2d057c4b152565192c",
-    "run": "20261230T081150Z-18cee84d",
+    "run": "20261230T085004Z-81b25f69",
     "spec": "1.0.0",
     "spec_sha256": "d6e9d2d822f42892750285513eb8c2d9bbab876f31d46e03c39c9d94a7366868",
-    "validator": "dd9b6f3c1ef6ee96d31a6a79ee54479b580a3f3b",
+    "validator": "a3fe678d88796bdad41395b1e10143baebc1fafc",
     "warnings": 268110,
     "waveforms": {
       "mc_samples": 256,
@@ -81,7 +81,7 @@
   {
     "cases": 180,
     "electrical": "PASS",
-    "evidence_sha256": "c24a71dccfaba3cb17606fd993cb6e2348515ca4705db2f1c6a84a3936aa41f1",
+    "evidence_sha256": "9154994a62922bcc395cd04ea3ee16a53b0b2996815f9ac908b3a029fb4f55f2",
     "extrema": {
       "delay_ns": {
         "max": 710.1928563544061,
@@ -144,10 +144,10 @@
     },
     "records": 180,
     "revision": "eabb12f9f974a11e939bfa98f2c7cd7eb5373bf9",
-    "run": "20261230T081150Z-5e91bf26",
+    "run": "20261230T085004Z-1e548637",
     "spec": "1.0.0",
     "spec_sha256": "632cf7af61bad50b7983fce9c2e07af3e9a5ff0bdcb96d8dd32efc79445898fb",
-    "validator": "dd9b6f3c1ef6ee96d31a6a79ee54479b580a3f3b",
+    "validator": "a3fe678d88796bdad41395b1e10143baebc1fafc",
     "warnings": 10800,
     "waveforms": {
       "mc_samples": 128,
@@ -158,7 +158,7 @@
   {
     "cases": 45,
     "electrical": "PASS",
-    "evidence_sha256": "ce915f54da66c2ebdbafe9a9a769baf7cbbcdb1d5f3de794415f9f364aef783b",
+    "evidence_sha256": "d3304d52af13f5e64a6ce4f3305d8a3926820afffe27c8fa635350529f5936c6",
     "extrema": {
       "disabled_ratio": {
         "max": 3.7227224969931e-08,
@@ -209,10 +209,10 @@
     },
     "records": 360,
     "revision": "f8e39e56007f6a3bc4248b020f0244977e9ea6d4",
-    "run": "20261230T081150Z-85cc19bb",
+    "run": "20261230T085004Z-8f1d0513",
     "spec": "1.0.0",
     "spec_sha256": "08a172dbf48c76dfe67cc18e067aa68f3a6cc24f707958ad549835f006175b83",
-    "validator": "dd9b6f3c1ef6ee96d31a6a79ee54479b580a3f3b",
+    "validator": "a3fe678d88796bdad41395b1e10143baebc1fafc",
     "warnings": 4320,
     "waveforms": {
       "chain_pairs": 144,
@@ -224,7 +224,7 @@
   {
     "cases": 135,
     "electrical": "PASS",
-    "evidence_sha256": "f194dea30ea13a1e8c9d95ee5def507e88c34ddb598752f84f3b585e1846af72",
+    "evidence_sha256": "f85e33410d42fa6fbab5b5e01caf1159481c90c5b1eacd04771b625da17656d8",
     "extrema": {
       "cmrr_1k_dB": {
         "max": 118.38320093943494,
@@ -315,14 +315,129 @@
     },
     "records": 135,
     "revision": "41ee853916278fa329b5a847b185c8004c60c9c7",
-    "run": "20261230T081352Z-3e61f9f4",
+    "run": "20261230T085004Z-6a472a12",
     "spec": "1.0.0",
     "spec_sha256": "988a73c0b56750702b30c96f22db939bba21426e2d610c7194ddcd423359fb95",
-    "validator": "dd9b6f3c1ef6ee96d31a6a79ee54479b580a3f3b",
+    "validator": "a3fe678d88796bdad41395b1e10143baebc1fafc",
     "warnings": 44280,
     "waveforms": {
       "mc_samples": 128,
       "post_sweeps": 15,
+      "status": "PASS"
+    }
+  },
+  {
+    "cases": 90,
+    "electrical": "PASS",
+    "evidence_sha256": "c44e6099be103a52e5824801c9c4686d735df0177c90118bb9d086c1ded5e42a",
+    "extrema": {
+      "dc_max_V": {
+        "max": 1.20600985985374,
+        "max_case": 35,
+        "min": 1.20088838352191,
+        "min_case": 36,
+        "samples": 90
+      },
+      "dc_min_V": {
+        "max": 1.19946975821512,
+        "max_case": 31,
+        "min": 1.19587518033312,
+        "min_case": 58,
+        "samples": 90
+      },
+      "disabled_uA": {
+        "max": 0.0127932385545664,
+        "max_case": 35,
+        "min": 0.00027993295854088197,
+        "min_case": 36,
+        "samples": 90
+      },
+      "iq_uA": {
+        "max": 57.9607116772203,
+        "max_case": 35,
+        "min": 34.139186745679694,
+        "min_case": 36,
+        "samples": 90
+      },
+      "load_max_V": {
+        "max": 1.2150952090828,
+        "max_case": 41,
+        "min": 1.20613984107491,
+        "min_case": 30,
+        "samples": 90
+      },
+      "load_min_V": {
+        "max": 1.19178807582618,
+        "max_case": 30,
+        "min": 1.17651585186135,
+        "min_case": 41,
+        "samples": 90
+      },
+      "low_ratio": {
+        "max": 0.7274368488962056,
+        "max_case": 77,
+        "min": 0.7046478828063003,
+        "min_case": 66,
+        "samples": 90
+      },
+      "pg_disabled_ratio": {
+        "max": 3.738077361012933e-08,
+        "max_case": 77,
+        "min": 8.232943643430733e-10,
+        "min_case": 18,
+        "samples": 90
+      },
+      "pg_ratio": {
+        "max": 0.9999999990556634,
+        "max_case": 19,
+        "min": 0.9999999283629433,
+        "min_case": 22,
+        "samples": 90
+      },
+      "psrr_1k_dB": {
+        "max": 71.74158815737508,
+        "max_case": 19,
+        "min": 46.79337856418428,
+        "min_case": 34,
+        "samples": 90
+      },
+      "short_mA": {
+        "max": 24.9936864640365,
+        "max_case": 35,
+        "min": 20.3186378524455,
+        "min_case": 54,
+        "samples": 90
+      },
+      "startup_us": {
+        "max": 36.484875251615705,
+        "max_case": 55,
+        "min": 21.575820476623605,
+        "min_case": 34,
+        "samples": 90
+      }
+    },
+    "failed": 0,
+    "gate": "BLOCKED",
+    "ip": "ldo",
+    "physical": {
+      "categories": [
+        "'ERC PATHCHK GROUND && !POWER NOFLOAT'"
+      ],
+      "erc": 4,
+      "gds": "9f1f836cc0e3ebda6fd34e7175de522213121f6d36efab66e31b33f91c2c0d50",
+      "status": "BLOCKED"
+    },
+    "records": 90,
+    "revision": "6675b19e701aede95383f8a7ccc3d2fe49103f02",
+    "run": "20261230T085635Z-30525099",
+    "spec": "1.0.0",
+    "spec_sha256": "193dfa7b09dcc4eb2f75950c2ae0a2e9c0e4559d2ae8f3e547ba67b6c5e50d18",
+    "validator": "a3fe678d88796bdad41395b1e10143baebc1fafc",
+    "warnings": 105120,
+    "waveforms": {
+      "loop_sweeps": 1440,
+      "mc_samples": 128,
+      "post_sweeps": 30,
       "status": "PASS"
     }
   }
