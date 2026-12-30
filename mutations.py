@@ -8,6 +8,7 @@ import tempfile
 from validate import ROOT, execute, require, dump, digest
 
 FAULTS={
+    'ldo':('current limit sense resistance reduced','l=11u mr=1','l=5u mr=1','short_mA'),
     'ota':('bias reference width halved','Xbias_ref bp bp vdd vdd pmod3p3_lp w=4u',
            'Xbias_ref bp bp vdd vdd pmod3p3_lp w=2u','iq_uA'),
     'ota_rz':('compensation resistor shortened','l=15u mr=1','l=1u mr=1','pm_deg'),

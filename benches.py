@@ -4,6 +4,9 @@ import re
 
 
 def plan(s, smoke):
+    if s['id']=='ldo':
+        from ldo import cases
+        return cases(s,smoke)
     if s['id']=='ota':
         from ota import cases
         return cases(s,smoke)
@@ -44,6 +47,9 @@ def preamble(lib,netlist,case):
 
 def fixture(s,c,trim=None,mode='main'):
     """Return circuit and list of (analysis, filename, probes)."""
+    if s['id']=='ldo':
+        from ldo import fixture as ldo_fixture
+        return ldo_fixture(s,c,mode)
     if s['id']=='bgr': return bgr(s,trim,mode)
     if s['id']=='ota':
         from ota import fixture as ota_fixture

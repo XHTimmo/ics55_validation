@@ -14,7 +14,7 @@ from benches import plan, render, preamble
 from measurements import calibrate, measure, require
 
 ROOT=Path(__file__).resolve().parent
-IPS=('bgr','cmp','pvd','ota')
+IPS=('bgr','cmp','pvd','ota','ldo')
 
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -44,6 +44,7 @@ def snapshot(folder):
 
 
 def modes(s):
+    if s['id']=='ldo': return ['dc','psrr','wave']
     return ['trim','start','ac',*map(str,s['supply_V'])] if s['id']=='bgr' else ['wave']
 
 
@@ -124,7 +125,7 @@ def replay(folder):
 
 
 def code_hashes():
-    return {name:digest(ROOT/name) for name in ('validate.py','measurements.py','benches.py','ota.py')}
+    return {name:digest(ROOT/name) for name in ('validate.py','measurements.py','benches.py','ota.py','ldo.py')}
 
 
 def execute(ip,args):

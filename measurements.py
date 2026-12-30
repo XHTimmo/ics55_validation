@@ -128,6 +128,9 @@ def bandgap(s,folder):
 
 
 def measure(s,c,folder):
+    if s['id']=='ldo':
+        from ldo import measure as ldo_metrics
+        return ldo_metrics(s,c,folder)
     if s['id']=='bgr': return bandgap(s,folder)
     if s['id']=='ota':
         from ota import measure as ota_metrics

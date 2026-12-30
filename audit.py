@@ -123,10 +123,41 @@ def check_ota(dut,s):
     return dict(mc_samples=128,post_sweeps=15)
 
 
+def check_ldo(dut,s):
+    from ota import loop_metrics
+    from itertools import product
+    for name,keys,expected in [('mc',['seed'],[(str(n),) for n in range(1,129)]),
+                               ('post',['rc','vdd','low'],list(product(RC,['3','3.3','3.6'],['0','1'])))]:
+        for key,r in index(dut,name,keys,expected).items():
+            case=key[0] if name=='mc' else f'{key[0]}_tt_{key[1]}_27_{key[2]}'
+            raw=read(dut/'build'/name/case/'data',5)
+            limit=.0001 if name=='post' and key[-1]=='1' else .01
+            require(len(raw)==11 and all(abs(x[0]-j*limit/10)<1e-10 for j,x in enumerate(raw)),'LDO load grid')
+            v=[x[1] for x in raw];pg=min(x[3] for x in raw)
+            match(r,vmin=min(v),vmax=max(v),iq0_uA=-raw[0][2]*1e6,pg_min_V=pg)
+            metrics=dict(dc_min_V=min(v),dc_max_V=max(v),iq_uA=-raw[0][2]*1e6,
+                         pg_ratio=pg/(3.3 if name=='mc' else float(key[1])))
+            require(not score(s,metrics)['failures'],'LDO voltage or PG')
+    loads=[(0,0),(0,.01),(0,.1),(0,1),(0,5),(0,10),(1,0),(1,.1)]
+    cases=list(product(s['mos'],s['supply_V'],s['temp_C'],loads,s['cap_uF'],s['esr_ohm']))
+    reports=index(dut,'loop',['index'],[(str(i),) for i in range(len(cases))])
+    for i,(corner,v,t,(lp,load),cap,esr) in enumerate(cases):
+        r=reports[str(i),]
+        require(r['corner']==corner,'MOS corner')
+        match(r,vdd=v,temp_C=t,low=lp,load_mA=load,cap_uF=cap,esr_ohm=esr)
+        data=read(dut/'build/loop'/str(i)/'data',5)
+        require(len(data)==501 and all(math.isclose(x[0],10**(n/50-1),rel_tol=1e-7)
+                and complex(x[3],x[4])!=0 for n,x in enumerate(data)),'LDO AC grid')
+        loop=loop_metrics([(f,-complex(a,b)/complex(x,y)) for f,a,b,x,y in data])
+        match(r,pm_deg=loop['pm_deg'],unity_Hz=loop['unity_MHz']*1e6)
+        require(55<=loop['pm_deg']<180,'LDO stability')
+    return dict(mc_samples=128,post_sweeps=30,loop_sweeps=len(cases))
+
+
 def audit(workspace,ip):
     dut=workspace/('ics55_'+ip)
     result={}
-    for key,fn in [('waveforms',lambda:dict(status='PASS',**{'cmp':cmp,'pvd':pvd,'bgr':bgr,'ota':check_ota}[ip](dut,spec(ip)))),
+    for key,fn in [('waveforms',lambda:dict(status='PASS',**{'cmp':cmp,'pvd':pvd,'bgr':bgr,'ota':check_ota,'ldo':check_ldo}[ip](dut,spec(ip)))),
                    ('physical',lambda:physical(dut,ip))]:
         try: result[key]=fn()
         except (ValueError,OSError,ET.ParseError,KeyError) as e:
