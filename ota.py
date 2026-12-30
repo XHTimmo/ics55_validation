@@ -57,7 +57,11 @@ def measure(s,c,folder):
     from measurements import read,require,score,time_axis,window
     ac=read(folder/'gain.dat',7)
     require(len(ac)==451 and all(math.isclose(r[0],10**(i/50),rel_tol=1e-7) for i,r in enumerate(ac)),'frequency grid')
-    metrics=loop_metrics([(r[0],complex(r[1],r[2])) for r in ac])
+    points=[(r[0],complex(r[1],r[2])) for r in ac]
+    multiple=sum(abs(a)>=1>abs(b) for (_,a),(_,b) in zip(points,points[1:]))>1
+    # A measured multi-crossing response is a design failure. Never report a
+    # single phase margin for it. Still check current and the transient traces.
+    metrics={} if multiple else loop_metrics(points)
     _,a,b,x,y,u,v=ac[150]
     metrics.update(cmrr_1k_dB=20*math.log10(math.hypot(a,b)/math.hypot(x,y)),
                    psrr_1k_dB=20*math.log10(math.hypot(a,b)/math.hypot(u,v)))
@@ -70,4 +74,5 @@ def measure(s,c,folder):
     metrics.update(iq_uA=max(-r[3]*1e6 for r in initial),offset_mV=(initial[-1][2]-s['bias_V'])*1000,
                    rise_V_us=rise,fall_V_us=fall,settle_us=max(tr,tf),
                    tracking_mV=max(abs(r[1]-r[2])*1000 for r in steady))
-    return [dict(peak_V=max(r[2] for r in rows),**score(s,metrics))]
+    issues=['multiple_unity_crossings'] if multiple else []
+    return [dict(peak_V=max(r[2] for r in rows),**score(s,metrics,issues))]

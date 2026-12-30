@@ -10,6 +10,7 @@ from validate import ROOT, execute, require, dump, digest
 FAULTS={
     'ota':('bias reference width halved','Xbias_ref bp bp vdd vdd pmod3p3_lp w=4u',
            'Xbias_ref bp bp vdd vdd pmod3p3_lp w=2u','iq_uA'),
+    'ota_rz':('compensation resistor shortened','l=15u mr=1','l=1u mr=1','pm_deg'),
     'bgr':('PTAT resistor length +20%', 'l=36.035u','l=43.24u','tc_ppm_C'),
     'cmp':('feedback control stuck low','Xhyst fb hys g g','Xhyst fb g g g','on_window_mV'),
     'pvd':('PLS 0 rising tap shifted','Xmuxrise0 rise0 s0','Xmuxrise0 fall0 s0','up_error_mV'),
@@ -22,7 +23,8 @@ def main():
                          ngspice=shutil.which(os.getenv('NGSPICE','ngspice')),jobs=2,
                          output=ROOT/'runs/mutations')
     require(args.ngspice,'ngspice not found')
-    for ip,(label,old,new,metric) in FAULTS.items():
+    for fault,(label,old,new,metric) in FAULTS.items():
+        ip=fault.split('_')[0]
         dut=f'ics55_{ip}/views/ics55_{ip}.sp'
         src=ROOT.parent/dut
         with tempfile.TemporaryDirectory() as tmp:
