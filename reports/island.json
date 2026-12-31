@@ -1,0 +1,31 @@
+{
+  "blockers": [
+    "AON/BGR/PVD/LDO ERC review",
+    "inrush, undershoot, all-corner power integrity and reset timing",
+    "bridge, boot buffer, switches and top-level physical signoff"
+  ],
+  "extracted_cold_boot": 5,
+  "gate": "BLOCKED",
+  "macros": {
+    "aon": {
+      "erc": 12,
+      "revision": "eab2829cd0d66827a2382f35d7b72ef85b34d7d2"
+    },
+    "lsi": {
+      "erc": 0,
+      "revision": "556686924dcc60a3f8a0c56495fedd7fb189f94f"
+    }
+  },
+  "mapped_logic": 17,
+  "minimum_active_V": 1.14218134,
+  "revision": "c56b9d0918c0773229151fe27f4af0828d5c991f",
+  "schematic": 17,
+  "status": "PASS",
+  "transistor_cold_boot": {
+    "minimum_active_V": 1.20185437185,
+    "minimum_aon_V": -0.0318537193376,
+    "peak_avdd_mA": 122.951012165,
+    "release_us": 699.4094409850001,
+    "status": "PASS"
+  }
+}
